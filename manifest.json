@@ -1,0 +1,32 @@
+{
+  "name": "VVS-kalkulatorer",
+  "short_name": "VVS-kalkulatorer",
+  "description": "33 VVS-kalkulatorer for ventilasjon, sanitær, overvann, varme, energi og kjøl.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A2E38",
+  "lang": "nb-NO",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

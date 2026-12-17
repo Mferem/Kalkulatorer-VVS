@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>VVS-kalkulatorer</title>
+<meta name="description" content="33 VVS-kalkulatorer for ventilasjon, sanitær, overvann, varme, energi og kjøl. Laget av Mads Fjærem.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0A2E38">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VVS-kalkulatorer">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="overlay"></div>
+  <nav id="drawer" aria-label="Kalkulator-navigasjon">
+    <button class="drawer-close" id="drawerClose" aria-label="Lukk meny">✕</button>
+    <div class="drawer-title">Alle verktøy</div>
+    <div id="drawerContent"></div>
+  </nav>
+
+  <div id="creditOverlay">
+    <div id="creditBox">
+      <picture>
+        <source srcset="assets/fjaer-mork-bakgrunn.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/fjaer-farge.svg" alt="">
+      </picture>
+      <p><strong>VVS-kalkulatorer</strong>Laget av Mads Fjærem</p>
+      <button id="creditClose">Lukk</button>
+    </div>
+  </div>
+
+  <header class="vk-header">
+    <div class="vk-header__row">
+      <button class="vk-menu-btn" id="menuBtn" aria-label="Åpne meny"><span></span></button>
+      <button class="vk-header__logo-btn" id="logoBtn" aria-label="Om denne appen">
+        <img class="vk-header__logo" alt="Mads Fjærem" src="assets/navn-mork-bakgrunn.svg">
+      </button>
+    </div>
+    <p class="vk-header__sub" id="headerSub">VVS-kalkulatorer for ventilasjon, sanitær, overvann, varme, energi og kjøl.</p>
+    <div class="vk-search">
+      <input type="search" id="searchInput" placeholder="Søk etter kalkulator … (f.eks. kanal, gulvvarme, glykol)" aria-label="Søk">
+    </div>
+  </header>
+
+  <main id="mainView"></main>
+
+  <footer>
+    <strong>VVS-kalkulatorer, laget av Mads Fjærem.</strong> Uavhengig implementasjon basert på anerkjente
+    ingeniørformler og standarder (bl.a. NS-EN 12056, EN 1264, ASHRAE, Engineering ToolBox) —
+    ikke kopiert fra eller basert på kildekoden til andre nettsider. Resultater er veiledende og skal alltid
+    kontrolleres av kvalifisert fagperson mot gjeldende forskrift og standard før prosjektering
+    eller praktisk bruk.
+  </footer>
+</div>
+
+<script src="js/calculators.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("service-worker.js").catch(() => {
+        // Stille feiler (f.eks. ved kjøring lokalt uten HTTPS) — appen fungerer likevel.
+      });
+    });
+  }
+</script>
+</body>
+</html>

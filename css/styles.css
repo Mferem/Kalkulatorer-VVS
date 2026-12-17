@@ -1,0 +1,211 @@
+/* VVS-kalkulatorer. Laget av Mads Fjærem. */
+
+@font-face{font-family:"Schibsted Grotesk";font-weight:400;font-display:swap;src:url("../fonts/schibsted-grotesk-400.woff2") format("woff2");}
+@font-face{font-family:"Schibsted Grotesk";font-weight:600;font-display:swap;src:url("../fonts/schibsted-grotesk-600.woff2") format("woff2");}
+@font-face{font-family:"Schibsted Grotesk";font-weight:700;font-display:swap;src:url("../fonts/schibsted-grotesk-700.woff2") format("woff2");}
+
+/* ===== Farger og skrift ===== */
+:root{
+  --bunn:#FFFFFF; --flate:#E9F2F2; --kant:#C9D8DA;
+  --tekst:#0D3A45; --tekst-svak:#4A6A73;
+  --aksent:#12A096; --knapp:#0B766F; --knapp-over:#095F59; --knapp-tekst:#FFFFFF; --lenke:#0B766F;
+  --topp:#0A2E38; --topp-tekst:#F2FBFA; --topp-svak:#A9C6CB; --topp-aksent:#2CC4B8;
+  --feil:#B3261E;
+  --skrift:"Schibsted Grotesk",system-ui,"Segoe UI",sans-serif;
+}
+/* Mørk modus følger innstillingen på enheten */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bunn:#0A2E38; --flate:#113D49; --kant:#2A5763;
+    --tekst:#F2FBFA; --tekst-svak:#A9C6CB;
+    --aksent:#2CC4B8; --knapp:#2CC4B8; --knapp-over:#5FD9CF; --knapp-tekst:#0A2E38; --lenke:#5FD9CF;
+    --topp:#072029; --feil:#FF8A80;
+  }
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+input,select,button{-webkit-appearance:none;appearance:none;border-radius:8px;}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;}
+body{
+  font:400 16px/1.5 var(--skrift); color:var(--tekst); background:var(--bunn);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--skrift);font-weight:600;line-height:1.1;margin:0 0 8px;color:var(--tekst);}
+button{font-family:var(--skrift);}
+input,select{font-family:var(--skrift);font-size:16px;}
+
+/* ---- App shell ---- */
+#app{max-width:900px;margin:0 auto;min-height:100vh;background:var(--bunn);position:relative;display:flex;flex-direction:column;}
+
+/* Topplinje */
+.vk-header{
+  background:var(--topp); border-bottom:3px solid var(--aksent); color:var(--topp-tekst); padding:14px 16px 18px;
+  position:relative; overflow:hidden;
+}
+.vk-header__row{display:flex; align-items:center; gap:12px;}
+.vk-menu-btn{
+  background:transparent;border:2px solid var(--topp-tekst);color:var(--topp-tekst);
+  border-radius:8px; width:44px;height:44px;flex:0 0 44px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.vk-menu-btn span, .vk-menu-btn span::before, .vk-menu-btn span::after{
+  content:"";display:block;width:18px;height:2px;background:var(--topp-tekst);position:relative;
+}
+.vk-menu-btn span::before{position:absolute;top:-6px;}
+.vk-menu-btn span::after{position:absolute;top:6px;}
+.vk-header__logo{height:60px;width:auto;max-width:100%;display:block;}
+.vk-header__title{font-size:22px;font-weight:600;margin:0;flex:1;}
+.vk-header__sub{font-size:14px;opacity:.85;margin-top:10px;max-width:60ch;}
+.vk-search{
+  margin-top:14px; position:relative; z-index:1;
+}
+.vk-search input{
+  width:100%; padding:12px 14px; border:1.5px solid #4A7682; background:rgba(255,255,255,.08);
+  color:var(--topp-tekst); border-radius:8px;
+}
+.vk-search input::placeholder{color:rgba(255,255,255,.75);}
+.vk-search input:focus{outline:2px solid var(--topp-aksent); outline-offset:2px; background:rgba(255,255,255,.15);}
+
+/* Drawer / navigasjon */
+#overlay{
+  position:fixed; inset:0; background:rgba(7,32,41,.55); z-index:20; display:none;
+}
+#overlay.open{display:block;}
+#drawer{
+  position:fixed; top:0; left:0; bottom:0; width:min(86vw,360px); background:var(--topp);
+  color:var(--topp-tekst); z-index:21; transform:translateX(-100%); transition:transform .2s ease;
+  overflow-y:auto; padding:16px;
+}
+#drawer.open{transform:translateX(0);}
+.drawer-close{
+  background:transparent;border:2px solid var(--topp-tekst);color:var(--topp-tekst);border-radius:8px;
+  width:40px;height:40px;float:right;cursor:pointer;
+}
+.drawer-title{font-size:22px;color:var(--topp-tekst);clear:both;padding-top:8px;}
+.drawer-cat{margin-top:22px;}
+.drawer-cat h3{font-size:14px;letter-spacing:.02em;color:var(--topp-svak);text-transform:none;
+  border-bottom:1px solid #2A5763; padding-bottom:6px; margin-bottom:6px;}
+.drawer-tool{
+  border-radius:0;
+  display:block;width:100%;text-align:left;background:transparent;border:none;color:var(--topp-tekst);
+  padding:13px 4px; cursor:pointer; font-size:16px; border-left:3px solid transparent;
+}
+.drawer-tool:hover, .drawer-tool:focus-visible{border-left-color:var(--topp-aksent); background:rgba(255,255,255,.05); outline:none;}
+.drawer-tool.active{border-left-color:var(--topp-aksent); color:var(--topp-aksent); font-weight:600;}
+
+/* Hovedinnhold */
+main{flex:1; padding:20px 16px 60px;}
+
+/* Hjem / oversikt */
+.home-lede{max-width:56ch;}
+.home-lede h2{font:600 clamp(30px,7vw,41px)/1.05 var(--skrift); letter-spacing:-.01em; margin-bottom:10px;}
+.home-lede p{color:var(--tekst); font-size:16px;}
+.home-count{color:var(--lenke); font-weight:600; font-size:14px; margin-top:4px;}
+
+.cat-block{margin-top:32px;}
+.cat-block h3{
+  font-size:22px; border-bottom:2px solid var(--aksent); padding-bottom:6px; margin-bottom:2px;
+}
+.tool-row{
+  border-radius:0;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:100%; text-align:left; background:transparent; border:none; border-bottom:1px solid var(--kant);
+  padding:14px 2px; cursor:pointer; color:var(--tekst); font-size:16px;
+}
+.tool-row:hover, .tool-row:focus-visible{background:var(--flate); outline:none;}
+.tool-row .navn{font-weight:400;}
+.tool-row .pil{color:var(--aksent); font-weight:600;}
+.tool-row.info-type .navn::after{
+  content:"Oppslag"; margin-left:10px; font-size:12px; color:var(--lenke);
+  border:1px solid var(--aksent); padding:2px 6px;
+}
+#no-hits{display:none; color:var(--tekst); margin-top:24px;}
+
+/* Kalkulator-visning */
+.calc-back{
+  background:transparent;border:none;color:var(--lenke);cursor:pointer;font-size:14px;
+  padding:0 0 14px; display:inline-flex; align-items:center; gap:6px;
+}
+.calc-back:hover{color:var(--aksent);}
+.calc-head h2{font-size:clamp(26px,6vw,34px);}
+.calc-cat-label{color:var(--lenke); font-size:14px; font-weight:600; margin-bottom:4px;}
+.calc-desc{color:var(--tekst); max-width:65ch; margin-bottom:6px;}
+.calc-disclaimer{
+  font-size:14px; color:var(--tekst); background:var(--flate); border-left:3px solid var(--aksent);
+  padding:10px 14px; margin:14px 0 22px; max-width:65ch;
+}
+
+.vk-form{max-width:480px;}
+.vk-field{margin-bottom:16px;}
+.vk-field label{display:block; font-size:14px; font-weight:600; margin-bottom:4px;}
+.vk-field .enhet{font-weight:400; color:var(--lenke);}
+.vk-field input[type=number], .vk-field select{
+  width:100%; padding:11px 12px; border:2px solid var(--kant); border-radius:8px; background:var(--bunn);
+  color:var(--tekst);
+}
+.vk-field input[type=number]:focus, .vk-field select:focus{
+  border-color:var(--aksent); outline:2px solid var(--aksent); outline-offset:0;
+}
+.vk-field .hjelp{font-size:13px; color:var(--tekst-svak); margin-top:4px;}
+
+.vk-knapp{
+  display:inline-block; font:700 16px/1.5 var(--skrift); color:var(--knapp-tekst); background:var(--knapp);
+  border:2px solid var(--knapp); border-radius:8px; padding:12px 32px; cursor:pointer; margin-top:4px;
+}
+.vk-knapp:hover{background:var(--knapp-over); border-color:var(--knapp-over);}
+.vk-knapp:focus-visible{outline:2px solid var(--aksent); outline-offset:2px;}
+
+.resultat-boks{
+  border-radius:12px; margin-top:26px; border:2px solid var(--aksent); background:var(--flate); padding:18px 20px; max-width:480px;
+}
+.resultat-boks h4{font-size:14px; text-transform:none; color:var(--lenke); margin-bottom:10px;}
+.resultat-rad{
+  display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--kant);
+  font-size:16px;
+}
+.resultat-rad:last-child{border-bottom:none;}
+.resultat-rad .verdi{font-weight:600; text-align:right;}
+.resultat-merknad{font-size:14px; color:var(--tekst-svak); margin-top:14px; max-width:480px;}
+.resultat-advarsel{
+  font-size:14px; color:var(--feil); margin-top:12px; border-left:3px solid var(--feil); padding-left:10px;
+}
+
+.info-boks{max-width:600px; margin-top:8px;}
+.info-boks h4{font-size:18px; color:var(--lenke); margin-top:22px;}
+.info-boks table{width:100%; border-collapse:collapse; margin-top:10px;}
+.info-boks th{background:var(--topp); color:var(--topp-tekst); text-align:left; padding:8px 10px; font-weight:600; font-size:14px;}
+.info-boks td{padding:8px 10px; border-bottom:1px solid var(--kant); font-size:15px;}
+.info-boks .tall{text-align:right;}
+
+svg.mini-chart{max-width:100%; height:auto; margin-top:18px; background:#FFFFFF; border:1px solid var(--kant); border-radius:8px;}
+
+footer{
+  background:var(--topp); color:var(--topp-svak); padding:22px 16px; font-size:13px; line-height:1.6;
+}
+footer strong{color:var(--topp-tekst);}
+footer a{color:var(--topp-aksent);}
+
+/* ---- Logo-knapp og kreditt-modal ---- */
+.vk-header__logo-btn{
+  background:transparent; border:none; padding:0; margin:0; cursor:pointer; line-height:0;
+}
+.vk-header__logo-btn:focus-visible{ outline:2px solid var(--aksent); outline-offset:4px; }
+
+
+#creditOverlay{
+  position:fixed; inset:0; background:rgba(7,32,41,.6); z-index:30; display:none;
+  align-items:center; justify-content:center; padding:24px;
+}
+#creditOverlay.open{display:flex;}
+#creditBox{
+  background:var(--bunn); border-radius:12px; border-top:3px solid var(--aksent); max-width:340px; width:100%;
+  padding:28px 24px; text-align:center;
+}
+#creditBox img{height:84px; width:auto; margin-bottom:14px;}
+#creditBox p{font-size:16px; color:var(--tekst); margin:0 0 18px;}
+#creditBox p strong{display:block; font-size:18px; margin-bottom:4px;}
+#creditBox button{
+  display:inline-block; font:400 15px/1.5 var(--skrift); color:var(--knapp-tekst); background:var(--knapp);
+  border:2px solid var(--knapp); border-radius:8px; padding:10px 24px; cursor:pointer;
+}
+#creditBox button:hover{ background:var(--knapp-over); border-color:var(--knapp-over); }
